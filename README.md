@@ -89,6 +89,9 @@ linda-space in --space /tmp/jobs.json --wait 30s --fail-on-none '{"status":"raw"
 
 Without `--fail-on-none`, a timeout or immediate miss exits 0 and prints nothing. With it, a miss exits 1. Invalid input and I/O failures also exit 1; unknown commands or flag syntax errors exit 2.
 
+> **A Note on Leases and Patching:** 
+> While `linda-space` supports extended primitives for leased claims and patching specific tuples, these are specialized escape hatches for particular edge cases. In the true spirit of the tuple space model, tuples are meant to be immutable state items—you take (`in`) or read (`rd`) them, rather than treating them like mutable database rows that you continuously patch or update in place. These features exist strictly to avoid introducing complex transaction logs or batching layers into a process-less tool.
+
 Run `linda-space --help` for complete, agent-friendly command documentation.
 
 ## Storage format
