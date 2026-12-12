@@ -1,8 +1,16 @@
 # linda-space
 
+![Tuple Space Coordination Banner](docs/assets/banner.jpg)
+
 `linda-space` is a standalone Go CLI for a local, file-backed Linda tuple space. It is designed for shell scripts and LLM agents that need a tiny coordination primitive without a database or daemon.
 
 The shared state is one JSON file. Every operation takes an OS-level `flock`, so separate CLI processes can safely use the same space. `in` removes a match while holding the exclusive lock, making task claiming atomic.
+
+## Tuple Spaces & Theory
+
+`linda-space` follows SQLite-like semantics: it requires **no running process, no background daemon, and no network configuration**. State is kept in a single file, and OS-level file locking ensures safe, atomic access across multiple independent processes.
+
+For a deeper dive into the history, academic roots, and theory of tuple spaces (invented by David Gelernter and Nicholas Carriero at Yale), see the [Tuple Spaces & Theory Guide](docs/tuple-spaces.md).
 
 ## Install
 
